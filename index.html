@@ -13,10 +13,33 @@ header{position:absolute;top:0;left:0;width:100%;z-index:5;padding:18px 0;border
 .hero{min-height:760px;display:flex;align-items:center;position:relative;isolation:isolate;padding:150px 0 75px;background:radial-gradient(ellipse at 75% 45%,#241b0b 0%,#111 35%,#090909 75%)}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.48),rgba(0,0,0,.08));z-index:-2}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090909 0%,transparent 28%,transparent 75%,rgba(0,0,0,.3));z-index:-1}.hero-content{max-width:690px;position:relative;z-index:1}.hero h1{font-family:Georgia,serif;font-size:clamp(3.2rem,9vw,6.7rem);letter-spacing:.11em;line-height:1;color:var(--gold2);text-shadow:0 0 25px rgba(214,173,85,.28);margin:18px 0}.hero .tagline{font-family:Georgia,serif;font-size:clamp(1.25rem,3vw,1.8rem);color:#fff}.hero p{color:#ddd;max-width:560px;margin:15px 0 28px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:13px 23px;border:1px solid var(--gold);background:linear-gradient(135deg,#e6c579,#b88a37);color:#111;font-weight:700;letter-spacing:.04em;cursor:pointer;transition:.25s}.btn:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(214,173,85,.18)}.btn-outline{background:transparent;color:var(--gold2)}
 .showcase{padding:22px 0 72px}.showcase-wrap{border:1px solid var(--line);background:#101010;padding:10px;box-shadow:0 20px 70px rgba(0,0,0,.4)}.showcase-wrap .showcase-logo{width:100%;height:auto;max-height:520px;margin:auto;object-fit:contain;background:#080808;padding:8px;cursor:default}.showcase-caption{text-align:center;padding:20px 10px 12px}.showcase-caption h2{font:500 clamp(1.6rem,4vw,2.5rem) Georgia,serif;color:var(--gold2)}.showcase-caption p{color:var(--muted);font-size:.9rem}.showcase-caption .showcase-brand{width:min(220px,65%);height:auto;max-height:100px;object-fit:contain;margin:0 auto 12px;background:transparent;padding:0}
 .about-grid{display:grid;grid-template-columns:1fr;max-width:900px;align-items:center}.about-copy h2{font:500 clamp(2rem,4vw,3rem) Georgia,serif;color:var(--gold2);margin:10px 0 18px}.about-copy p{color:#c9c2b5;margin:0 0 14px}.founders{display:flex;gap:14px;flex-wrap:wrap;margin-top:25px}.founder{border-left:2px solid var(--gold);padding:7px 14px;background:#111;min-width:190px}.founder strong{display:block;color:var(--gold2)}.founder small{color:var(--muted)}
-.products{background:linear-gradient(180deg,#0b0b0b,#101010,#0b0b0b)}.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.product-card{background:var(--panel);border:1px solid var(--line);transition:.25s;overflow:hidden;cursor:pointer}.product-card:hover,.product-card.selected{border-color:var(--gold2);transform:translateY(-5px);box-shadow:0 14px 35px rgba(214,173,85,.12)}.product-card img{width:100%;height:270px;object-fit:cover;background:#222;cursor:zoom-in}.product-info{padding:22px}.product-info h3{font:500 1.55rem Georgia,serif;color:var(--gold2);margin-bottom:7px}.product-info p{color:var(--muted);font-size:.9rem;min-height:48px}.choose{display:inline-block;color:var(--gold2);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-top:14px}.product-card.selected .choose:after{content:" ✓"}
-.fabric-section{background:#0d0d0d}.fabric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.fabric-option{display:block;width:100%;padding:8px;text-align:left;color:var(--text);background:var(--panel);border:1px solid var(--line);cursor:pointer;transition:.22s}.fabric-option:hover,.fabric-option.selected{border-color:var(--gold2);box-shadow:0 0 20px rgba(214,173,85,.16);transform:translateY(-3px)}.fabric-image{display:block;height:175px;overflow:hidden;background:#222}.fabric-image img{width:100%;height:100%;object-fit:cover}.fabric-label{display:block;padding:10px 4px 3px;font-weight:700;color:var(--gold2)}.fabric-label small{display:block;color:var(--muted);font-size:.72rem;font-weight:400}.fabric-hint{text-align:center;color:var(--muted);font-size:.8rem;margin-top:16px}
+
+/* Hidden radio / checkbox inputs (selection works even without JavaScript) */
+.sr{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+
+.products{background:linear-gradient(180deg,#0b0b0b,#101010,#0b0b0b)}.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative}
+.product-card{display:block;background:var(--panel);border:1px solid var(--line);transition:.25s;overflow:hidden;cursor:pointer}
+.product-card img{width:100%;height:270px;object-fit:cover;background:#222;cursor:zoom-in}.product-info{padding:22px}.product-info h3{font:500 1.55rem Georgia,serif;color:var(--gold2);margin-bottom:7px}.product-info p{color:var(--muted);font-size:.9rem;min-height:48px}.choose{display:inline-block;color:var(--gold2);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-top:14px}
+.sr:checked+.product-card{border-color:var(--gold2);transform:translateY(-5px);box-shadow:0 14px 35px rgba(214,173,85,.12)}
+.sr:checked+.product-card .choose:after{content:" ✓"}
+.sr:focus-visible+.product-card,.sr:focus-visible+.fabric-option{outline:2px solid var(--gold2);outline-offset:3px}
+
+.fabric-section{background:#0d0d0d}.fabric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+.fabric-option{display:block;width:100%;padding:8px;text-align:left;color:var(--text);background:var(--panel);border:1px solid var(--line);cursor:pointer;transition:.22s}
+.fabric-image{display:block;height:175px;overflow:hidden;background:#222}.fabric-image img{width:100%;height:100%;object-fit:cover}.fabric-label{display:block;padding:10px 4px 3px;font-weight:700;color:var(--gold2)}.fabric-label small{display:block;color:var(--muted);font-size:.72rem;font-weight:400}
+.fabric-label .t2{display:none;color:var(--gold2);font-weight:700}
+.sr:checked+.fabric-option{border-color:var(--gold2);box-shadow:0 0 20px rgba(214,173,85,.16);transform:translateY(-3px)}
+.sr:checked+.fabric-option .t1{display:none}
+.sr:checked+.fabric-option .t2{display:block}
+.fabric-hint{text-align:center;color:var(--muted);font-size:.8rem;margin-top:16px}
+
+@media(hover:hover){
+ .product-card:hover{border-color:var(--gold2);transform:translateY(-5px);box-shadow:0 14px 35px rgba(214,173,85,.12)}
+ .fabric-option:hover{border-color:var(--gold2);box-shadow:0 0 20px rgba(214,173,85,.16);transform:translateY(-3px)}
+}
+
 .clients-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:42px 0;text-align:center;background:#0e0e0e}.clients-band h2{font:500 clamp(1.8rem,4vw,2.7rem) Georgia,serif;color:var(--gold2);margin:8px 0}.clients-band p{color:var(--muted)}
-.order-section{background:radial-gradient(ellipse at top,#211a0d,#090909 65%)}.order-panel{max-width:760px;margin:auto;background:#111;border:1px solid var(--line);padding:clamp(22px,5vw,44px)}.order-panel h3{font:500 1.7rem Georgia,serif;color:var(--gold2);margin-bottom:8px}.order-panel>p{color:var(--muted);margin-bottom:25px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px}.field{display:flex;flex-direction:column;gap:8px;min-width:0}.field.full{grid-column:1/-1}label,.field-title{font-size:.88rem;color:var(--gold2)}input,select{width:100%;padding:14px;background:#080808;border:1px solid #3a3324;color:#f5f1e8;outline:none;border-radius:0;min-height:52px}input:focus,select:focus{border-color:var(--gold)}select option{background:#080808;color:#f5f1e8}.selection-summary{margin-top:20px;padding:14px;border:1px solid var(--line);color:var(--muted);background:#ffffff05;font-size:.88rem;line-height:1.8}.order-panel .btn{width:100%;margin-top:22px}.call-now{width:100%;margin-top:12px}.form-error{color:#ff8a80;font-size:.9rem;margin-top:14px;min-height:1px}.wa-fallback{display:none;width:100%;margin-top:12px;padding:13px;text-align:center;background:#25D366;color:#111;font-weight:700}
+.order-section{background:radial-gradient(ellipse at top,#211a0d,#090909 65%)}.order-panel{max-width:760px;margin:auto;background:#111;border:1px solid var(--line);padding:clamp(22px,5vw,44px)}.order-panel h3{font:500 1.7rem Georgia,serif;color:var(--gold2);margin-bottom:8px}.order-panel>p{color:var(--muted);margin-bottom:25px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px}.field{display:flex;flex-direction:column;gap:8px;min-width:0}.field.full{grid-column:1/-1}label,.field-title{font-size:.88rem;color:var(--gold2)}input,select{width:100%;padding:14px;background:#080808;border:1px solid #3a3324;color:#f5f1e8;outline:none;border-radius:0;min-height:52px}input:focus,select:focus{border-color:var(--gold)}select option{background:#080808;color:#f5f1e8}.selection-summary{margin-top:20px;padding:14px;border:1px solid var(--line);color:var(--muted);background:#ffffff05;font-size:.88rem;line-height:1.8}.order-panel .btn{width:100%;margin-top:22px}.call-now{width:100%;margin-top:12px}.form-error{color:#ff8a80;font-size:.9rem;margin-top:14px;min-height:1px}.wa-fallback{display:none;width:100%;margin-top:12px;padding:13px;text-align:center;background:#25D366;color:#111;font-weight:700}.wa-direct{display:block;width:100%;margin-top:12px;padding:13px;text-align:center;background:#25D366;color:#111;font-weight:700}.noscript-note{margin-top:14px;color:var(--muted);font-size:.85rem}
 footer{padding:35px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.83rem}footer .brand img{margin:0 auto 10px}footer a{color:var(--gold2)}.modal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:20;display:none;align-items:center;justify-content:center;padding:22px}.modal.open{display:flex}.modal img{max-width:min(100%,1100px);max-height:88vh;object-fit:contain;border:1px solid var(--line)}.modal-close{position:absolute;top:18px;right:22px;background:none;border:1px solid var(--gold);color:var(--gold2);font-size:1.5rem;width:42px;height:42px;cursor:pointer}
 @media(max-width:900px){.fabric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.section{padding:65px 0}.hero{min-height:690px;padding-top:140px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:82px;left:4%;right:4%;padding:18px;background:#111;border:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav-links.show{display:flex}.about-grid{grid-template-columns:1fr;gap:28px}.product-grid{grid-template-columns:1fr;max-width:500px;margin:auto}.product-card img{height:250px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.fabric-image{height:155px}.brand img{width:145px;height:54px}.showcase-wrap .showcase-logo{height:auto;max-height:360px}}
@@ -49,17 +72,33 @@ footer{padding:35px 0;border-top:1px solid var(--line);text-align:center;color:v
 </div></div></section>
 
 <section class="section products" id="products"><div class="container"><div class="section-head"><div class="eyebrow">Our Mattress Styles</div><h2>Made by Hand. Finished with Care.</h2><p>Choose the mattress style you would like to enquire about.</p></div><div class="product-grid">
-<article class="product-card" data-product="Sadi Gadi"><img class="zoomable" src="https://drive.google.com/thumbnail?id=1gZCjc2hg19rV--JdDo5TLDpP3YQVfhgU&sz=w1200" alt="Sadi Gadi mattress" loading="lazy"><div class="product-info"><h3>Sadi Gadi</h3><p>A simple, plain mattress with no decorative border.</p><span class="choose">Select this style</span></div></article>
-<article class="product-card" data-product="Machine Tip Gadi"><img class="zoomable" src="https://drive.google.com/thumbnail?id=1M4SpcMECyI8xke1ECXFjTGHkxWePOSCG&sz=w1200" alt="Machine Tip Gadi mattress" loading="lazy"><div class="product-info"><h3>Machine Tip Gadi</h3><p>Finished with a neat, narrow border along the top and bottom edges.</p><span class="choose">Select this style</span></div></article>
-<article class="product-card" data-product="Box Gadi"><img class="zoomable" src="https://drive.google.com/thumbnail?id=1GNNnCr128nrN8UrKLN06E2yqUcAe_W3U&sz=w1200" alt="Box Gadi mattress" loading="lazy"><div class="product-info"><h3>Box Gadi</h3><p>A box-style finish with a border around all four sides.</p><span class="choose">Select this style</span></div></article>
+
+<input class="sr" type="radio" name="style" id="style1" value="Sadi Gadi">
+<label class="product-card" for="style1"><img class="zoomable" src="https://drive.google.com/thumbnail?id=1gZCjc2hg19rV--JdDo5TLDpP3YQVfhgU&sz=w1200" alt="Sadi Gadi mattress" loading="lazy"><span class="product-info" style="display:block"><h3>Sadi Gadi</h3><p>A simple, plain mattress with no decorative border.</p><span class="choose">Select this style</span></span></label>
+
+<input class="sr" type="radio" name="style" id="style2" value="Machine Tip Gadi">
+<label class="product-card" for="style2"><img class="zoomable" src="https://drive.google.com/thumbnail?id=1M4SpcMECyI8xke1ECXFjTGHkxWePOSCG&sz=w1200" alt="Machine Tip Gadi mattress" loading="lazy"><span class="product-info" style="display:block"><h3>Machine Tip Gadi</h3><p>Finished with a neat, narrow border along the top and bottom edges.</p><span class="choose">Select this style</span></span></label>
+
+<input class="sr" type="radio" name="style" id="style3" value="Box Gadi">
+<label class="product-card" for="style3"><img class="zoomable" src="https://drive.google.com/thumbnail?id=1GNNnCr128nrN8UrKLN06E2yqUcAe_W3U&sz=w1200" alt="Box Gadi mattress" loading="lazy"><span class="product-info" style="display:block"><h3>Box Gadi</h3><p>A box-style finish with a border around all four sides.</p><span class="choose">Select this style</span></span></label>
+
 </div></div></section>
 
 <section class="section fabric-section" id="fabrics"><div class="container"><div class="section-head"><div class="eyebrow">Fabric Collection</div><h2>Choose Your Fabric</h2><p>Select one or more fabric designs for your enquiry.</p></div>
 <div class="fabric-grid" id="fabricGrid">
-<button type="button" class="fabric-option" data-fabric="Fabric 1"><span class="fabric-image"><img src="https://drive.google.com/thumbnail?id=1sF3Mz29LTfQwJJh4TEbT1ZmgKhnD3AEW&sz=w900" alt="Fabric 1" loading="lazy"></span><span class="fabric-label">Fabric 1<small>Tap to select</small></span></button>
-<button type="button" class="fabric-option" data-fabric="Fabric 2"><span class="fabric-image"><img src="https://drive.google.com/thumbnail?id=15XUv2fCZm3uTpQK28_P14-b6IWNgSjgY&sz=w900" alt="Fabric 2" loading="lazy"></span><span class="fabric-label">Fabric 2<small>Tap to select</small></span></button>
-<button type="button" class="fabric-option" data-fabric="Fabric 3"><span class="fabric-image"><img src="https://drive.google.com/thumbnail?id=10HU1OxAbiUFb23rwJI5crQGsCAdJDcGq&sz=w900" alt="Fabric 3" loading="lazy"></span><span class="fabric-label">Fabric 3<small>Tap to select</small></span></button>
-<button type="button" class="fabric-option" data-fabric="Fabric 4"><span class="fabric-image"><img src="https://drive.google.com/thumbnail?id=1_aupR1aR-XJ8ZT0Nj8dqnMHfFXV1xVTu&sz=w900" alt="Fabric 4" loading="lazy"></span><span class="fabric-label">Fabric 4<small>Tap to select</small></span></button>
+
+<input class="sr" type="checkbox" name="fabric" id="fab1" value="Fabric 1">
+<label class="fabric-option" for="fab1"><span class="fabric-image"><img src="https://drive.google.com/thumbnail?id=1sF3Mz29LTfQwJJh4TEbT1ZmgKhnD3AEW&sz=w900" alt="Fabric 1" loading="lazy"></span><span class="fabric-label">Fabric 1<small class="t1">Tap to select</small><small class="t2">Selected ✓</small></span></label>
+
+<input class="sr" type="checkbox" name="fabric" id="fab2" value="Fabric 2">
+<label class="fabric-option" for="fab2"><span class="fabric-image"><img src="https://drive.google.com/thumbnail?id=15XUv2fCZm3uTpQK28_P14-b6IWNgSjgY&sz=w900" alt="Fabric 2" loading="lazy"></span><span class="fabric-label">Fabric 2<small class="t1">Tap to select</small><small class="t2">Selected ✓</small></span></label>
+
+<input class="sr" type="checkbox" name="fabric" id="fab3" value="Fabric 3">
+<label class="fabric-option" for="fab3"><span class="fabric-image"><img src="https://drive.google.com/thumbnail?id=10HU1OxAbiUFb23rwJI5crQGsCAdJDcGq&sz=w900" alt="Fabric 3" loading="lazy"></span><span class="fabric-label">Fabric 3<small class="t1">Tap to select</small><small class="t2">Selected ✓</small></span></label>
+
+<input class="sr" type="checkbox" name="fabric" id="fab4" value="Fabric 4">
+<label class="fabric-option" for="fab4"><span class="fabric-image"><img src="https://drive.google.com/thumbnail?id=1_aupR1aR-XJ8ZT0Nj8dqnMHfFXV1xVTu&sz=w900" alt="Fabric 4" loading="lazy"></span><span class="fabric-label">Fabric 4<small class="t1">Tap to select</small><small class="t2">Selected ✓</small></span></label>
+
 </div><p class="fabric-hint">Select a fabric photo to include it in your WhatsApp enquiry.</p></div></section>
 
 <section class="clients-band" id="clients"><div class="container"><div class="eyebrow">Built on Trust</div><h2>Our Clients</h2><p>Every mattress is made with care, attention and respect for the craft.</p></div></section>
@@ -84,6 +123,7 @@ footer{padding:35px 0;border-top:1px solid var(--line);text-align:center;color:v
 <div class="form-error" id="formError" role="alert"></div>
 <button class="btn" type="button" id="sendBtn">SEND ENQUIRY ON WHATSAPP</button>
 <a class="wa-fallback" id="waFallback" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
+<noscript><p class="noscript-note">If the button above does not respond, tap below to message us directly on WhatsApp and tell us your choices.</p><a class="wa-direct" href="https://wa.me/917972717722" target="_blank" rel="noopener">MESSAGE US ON WHATSAPP</a></noscript>
 </div>
 <a class="btn btn-outline call-now" href="tel:+917972717722">CALL NOW</a>
 </div></div></section>
@@ -97,40 +137,4 @@ footer{padding:35px 0;border-top:1px solid var(--line);text-align:center;color:v
 
  /* Menu */
  $('menuBtn').addEventListener('click',function(){$('navLinks').classList.toggle('show');});
- document.querySelectorAll('#navLinks a').forEach(function(a){a.addEventListener('click',function(){$('navLinks').classList.remove('show');});});
-
- var selectedStyle='',selectedFabric=[];
-
- function updateSummary(){
-  var weight=$('weight').value||'Not selected';
-  var cotton=$('cotton').value||'Not selected';
-  var thickness=$('thickness').value||'Not selected';
-  var date=$('deliveryDate').value||'Not selected';
-  var fabrics=selectedFabric.length?selectedFabric.join(', '):'Not selected';
-  $('selectionSummary').textContent='Weight: '+weight+' | Fabrics: '+fabrics+' | Cotton: '+cotton+' | Thickness: '+thickness+' | Mattress Style: '+(selectedStyle||'Not selected')+' | Delivery Date: '+date;
-  $('selectedFabricDisplay').textContent=selectedFabric.length?selectedFabric.join(', '):'No fabrics selected yet. Choose one or more from the Fabric Collection above.';
-  $('selectedStyleDisplay').textContent=selectedStyle||'Choose one of the three mattress cards above.';
- }
-
- /* Dropdowns and date */
- ['weight','cotton','thickness','deliveryDate'].forEach(function(id){
-  $(id).addEventListener('change',updateSummary);
-  $(id).addEventListener('input',updateSummary);
- });
- $('deliveryDate').min=new Date().toISOString().split('T')[0];
-
- /* Fabrics (multiple choice) */
- document.querySelectorAll('#fabricGrid .fabric-option').forEach(function(btn){
-  btn.addEventListener('click',function(){
-   var f=btn.getAttribute('data-fabric');
-   var i=selectedFabric.indexOf(f);
-   if(i>-1){selectedFabric.splice(i,1);btn.classList.remove('selected');}
-   else{selectedFabric.push(f);btn.classList.add('selected');}
-   updateSummary();
-  });
- });
-
- /* Mattress style cards */
- document.querySelectorAll('.product-card').forEach(function(card){
-  card.addEventListener('click',function(){
-   document.querySelectorAll('.product-card').forEa
+ document.queryS
